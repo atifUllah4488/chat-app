@@ -3,13 +3,16 @@
     "name": "erp-mobile",
     "slug": "erp-mobile",
     "version": "1.0.0",
+    "scheme": "erpmobile",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
+      "bundleIdentifier": "com.codsyn.erpmobile",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.codsyn.erpmobile",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -20,6 +23,14 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications",
+      "expo-audio",
+      "expo-asset",
+      "expo-font"
+    ]
   }
 }

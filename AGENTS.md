@@ -25,7 +25,7 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
+- Use **Expo Router** for all navigation. Routes live in `app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `app/`.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
@@ -39,3 +39,32 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Verification Commands
+
+Before declaring any task complete, run:
+```bash
+npx tsc --noEmit            # TypeScript type checking
+npx expo start              # Verify app starts successfully (Ctrl+C to stop)
+```
+
+## Project Structure
+
+- `app/` - Expo Router screens and layouts
+- `src/components/` - Reusable UI components
+- `src/features/` - Feature-specific modules (auth, messages, documents, etc.)
+- `src/store/` - Redux Toolkit state management
+- `src/services/` - Service interfaces for future backend integration (mock implementations only)
+- `src/hooks/` - Custom React hooks
+- `src/contexts/` - React Context providers
+- `src/types/` - TypeScript type definitions
+- `src/theme/` - Design system (colors, spacing, typography)
+- `src/mocks/` - Mock data for UI demonstration
+
+## Important Notes
+
+- This is a standalone mobile app separate from the ERP web application
+- No Firebase, backend, or external database connections have been implemented
+- All services use mock implementations clearly separated from production code
+- Authentication is simulated - no real user authentication
+- Ready for future integration with shared Firebase project and backend
